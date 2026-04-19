@@ -16,6 +16,14 @@ async function createCourseService(data){
     return await Course.create(data);
 }
 
+async function updateCourseByIdService(id, data){
+    const course = await Course.findByPk(id);
+    if (!course) return null;
+    if (data.course_name !== undefined) course.course_name = data.course_name;
+    if (data.primary_teacher_user_id !== undefined) course.primary_teacher_user_id = data.primary_teacher_user_id;
+    return await course.save();
+}
+
 async function toggleCourseByIdService(id){
     const course = await Course.findByPk(id);
     if (!course) return null;
@@ -28,6 +36,7 @@ async function deleteCourseByIdService(id){
     if (!course) return null;
     return course.destroy();
 }
+
 async function getCourseByIdService(id){
     return await Course.findByPk(id);
 }
@@ -35,8 +44,8 @@ async function getCourseByIdService(id){
 export {
     getCourseService,
     createCourseService,
+    updateCourseByIdService,
     toggleCourseByIdService,
     deleteCourseByIdService,
     getCourseByIdService
-}
-
+};
